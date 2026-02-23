@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTC Gadgets - Premium iPhones</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=Orbitron:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    .font-display { font-family: 'Orbitron', sans-serif; }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #0f0f23, #1a1a3e, #2d1b4e, #1e3a5f, #0f0f23);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+    }
+    
+    .glow-border {
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .glow-border:hover {
+      border-color: rgba(139, 92, 246, 0.8);
+      box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+    }
+    
+    .floating { animation: float 3s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    
+    .product-card {
+      animation: slideIn 0.5s ease forwards;
+      opacity: 0;
+    }
+    
+    .neon-text {
+      text-shadow: 0 0 10px rgba(139, 92, 246, 0.8), 0 0 20px rgba(139, 92, 246, 0.6), 0 0 30px rgba(139, 92, 246, 0.4);
+    }
+    
+    .rainbow-border {
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff, #5f27cd);
+      background-size: 300% 300%;
+      animation: gradientShift 3s ease infinite;
+    }
+    
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    }
+    
+    .email-btn {
+      background: linear-gradient(135deg, #ea4335 0%, #fbbc05 50%, #34a853 100%);
+    }
+    
+    .price-tag {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .series-badge {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .nav-item {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f093fb, #f5576c);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .nav-item:hover::after {
+      width: 100%;
+    }
+    
+    .storage-chip {
+      transition: all 0.2s ease;
+    }
+    
+    .storage-chip:hover {
+      transform: scale(1.05);
+    }
+    
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1a1a3e; }
+    ::-webkit-scrollbar-thumb { 
+      background: linear-gradient(180deg, #667eea, #764ba2);
+      border-radius: 4px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg text-white overflow-auto">
+  <div id="app" class="w-full min-h-full"><!-- Navigation -->
+   <nav class="sticky top-0 z-50 backdrop-blur-xl bg-black/30 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 rounded-xl rainbow-border p-0.5">
+        <div class="w-full h-full bg-black rounded-xl flex items-center justify-center"><span class="text-xl font-bold font-display">M</span>
+        </div>
+       </div>
+       <div>
+        <h1 id="nav-store-name" class="font-display font-bold text-xl neon-text">MTC Gadgets</h1>
+        <p class="text-xs text-gray-400">Premium iPhones</p>
+       </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#products" class="nav-item py-2 text-sm font-medium hover:text-purple-400 transition-colors">Products</a> <a href="#about" class="nav-item py-2 text-sm font-medium hover:text-purple-400 transition-colors">About</a> <a href="#contact" class="nav-item py-2 text-sm font-medium hover:text-purple-400 transition-colors">Contact</a>
+      </div><a href="https://wa.me/27716414688" target="_blank" rel="noopener noreferrer" class="whatsapp-btn px-4 py-2 rounded-full text-sm font-semibold hover:scale-105 transition-transform flex items-center gap-2">
+       <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+       </svg> Chat Now </a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="relative py-20 px-4 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-20 left-10 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl floating"></div>
+     <div class="absolute bottom-20 right-10 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl floating" style="animation-delay: -1.5s;"></div>
+     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto relative z-10">
+     <div class="text-center">
+      <div class="inline-block mb-6"><span class="px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30"> 🔥 South Africa's Trusted iPhone Store </span>
+      </div>
+      <h1 id="hero-title" class="font-display text-5xl md:text-7xl font-bold mb-6 leading-tight"><span class="bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">Premium iPhones</span> <br><span class="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Unbeatable Prices</span></h1>
+      <p id="hero-subtitle" class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">From iPhone 11 to iPhone 17 Pro Max — Get authentic Apple devices at the best prices in South Africa. Quality guaranteed! 📱✨</p>
+      <div class="flex flex-wrap justify-center gap-4"><a href="#products" class="group relative px-8 py-4 rounded-full font-semibold overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 group-hover:scale-105 transition-transform"></div><span class="relative flex items-center gap-2"> Browse iPhones 
+         <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></span> </a> <a href="#contact" class="px-8 py-4 rounded-full font-semibold border border-white/30 hover:bg-white/10 transition-colors"> Contact Us </a>
+      </div>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+      <div class="card-gradient rounded-2xl p-6 text-center glow-border">
+       <div class="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+        30+
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        iPhone Models
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center glow-border">
+       <div class="text-3xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
+        100%
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Authentic
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center glow-border">
+       <div class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+        24/7
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Support
+       </div>
+      </div>
+      <div class="card-gradient rounded-2xl p-6 text-center glow-border">
+       <div class="text-3xl font-bold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent">
+        🇿🇦
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Local Business
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Products Section -->
+   <section id="products" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-4xl font-bold mb-4"><span class="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">Our iPhone Collection</span></h2>
+      <p class="text-gray-400">Click on a series to view available models and prices</p>
+     </div><!-- Filter Tabs -->
+     <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-tabs"><button onclick="filterProducts('all')" class="filter-btn active px-6 py-3 rounded-full font-medium transition-all bg-gradient-to-r from-purple-600 to-pink-600" data-filter="all"> All Models </button> <button onclick="filterProducts('11')" class="filter-btn px-6 py-3 rounded-full font-medium transition-all bg-white/10 hover:bg-white/20" data-filter="11"> iPhone 11 </button> <button onclick="filterProducts('12')" class="filter-btn px-6 py-3 rounded-full font-medium transition-all bg-white/10 hover:bg-white/20" data-filter="12"> iPhone 12 </button> <button onclick="filterProducts('13')" class="filter-btn px-6 py-3 rounded-full font-medium transition-all bg-white/10 hover:bg-white/20" data-filter="13"> iPhone 13 </button> <button onclick="filterProducts('14')" class="filter-btn px-6 py-3 rounded-full font-medium transition-all bg-white/10 hover:bg-white/20" data-filter="14"> iPhone 14 </button> <button onclick="filterProducts('15')" class="filter-btn px-6 py-3 rounded-full font-medium transition-all bg-white/10 hover:bg-white/20" data-filter="15"> iPhone 15 </button> <button onclick="filterProducts('16')" class="filter-btn px-6 py-3 rounded-full font-medium transition-all bg-white/10 hover:bg-white/20" data-filter="16"> iPhone 16 </button> <button onclick="filterProducts('17')" class="filter-btn px-6 py-3 rounded-full font-medium transition-all bg-white/10 hover:bg-white/20" data-filter="17"> iPhone 17 </button>
+     </div><!-- Products Grid -->
+     <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Products will be inserted here -->
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-4 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+       <h2 class="font-display text-4xl font-bold mb-6"><span class="bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent">Why Choose MTC Gadgets?</span></h2>
+       <div class="space-y-6">
+        <div class="flex gap-4">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <div>
+          <h3 class="font-semibold text-lg mb-1">100% Authentic Products</h3>
+          <p class="text-gray-400">Every iPhone we sell is genuine Apple product with full warranty support.</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <div>
+          <h3 class="font-semibold text-lg mb-1">Best Prices in SA</h3>
+          <p class="text-gray-400">We offer competitive prices that won't break the bank. Quality meets affordability.</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+         </div>
+         <div>
+          <h3 class="font-semibold text-lg mb-1">Fast Response Time</h3>
+          <p class="text-gray-400">Reach us on WhatsApp for instant responses. We're always here to help!</p>
+         </div>
+        </div>
+        <div class="flex gap-4">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+         </div>
+         <div>
+          <h3 class="font-semibold text-lg mb-1">Customer First</h3>
+          <p class="text-gray-400">Your satisfaction is our priority. We go above and beyond for every customer.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="relative">
+       <div class="card-gradient rounded-3xl p-8 glow-border pulse-glow">
+        <div class="text-center">
+         <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl font-bold mb-2">Premium Quality</h3>
+         <p class="text-gray-400 mb-6">Every device undergoes strict quality checks before reaching you.</p>
+         <div class="flex justify-center gap-2"><span class="px-3 py-1 rounded-full text-xs bg-green-500/20 text-green-400 border border-green-500/30">✓ Tested</span> <span class="px-3 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400 border border-blue-500/30">✓ Verified</span> <span class="px-3 py-1 rounded-full text-xs bg-purple-500/20 text-purple-400 border border-purple-500/30">✓ Guaranteed</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-display text-4xl font-bold mb-4"><span class="bg-gradient-to-r from-pink-400 to-orange-400 bg-clip-text text-transparent">Get In Touch</span></h2>
+      <p class="text-gray-400">Ready to get your dream iPhone? Contact us today!</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- WhatsApp 1 --> <a href="https://wa.me/27716414688" target="_blank" rel="noopener noreferrer" class="card-gradient rounded-2xl p-6 text-center glow-border hover:scale-105 transition-transform group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-2xl whatsapp-btn flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+       </div><h3 class="font-semibold mb-1">WhatsApp</h3><p class="text-sm text-gray-400">+27 71 641 4688</p></a> <!-- WhatsApp 2 --> <a href="https://wa.me/27792752397" target="_blank" rel="noopener noreferrer" class="card-gradient rounded-2xl p-6 text-center glow-border hover:scale-105 transition-transform group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-2xl whatsapp-btn flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+       </div><h3 class="font-semibold mb-1">WhatsApp</h3><p class="text-sm text-gray-400">+27 79 275 2397</p></a> <!-- Email 1 --> <a href="mailto:matjale@mtcgadgets.co.za" class="card-gradient rounded-2xl p-6 text-center glow-border hover:scale-105 transition-transform group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+       </div><h3 class="font-semibold mb-1">Email Matjale</h3><p class="text-sm text-gray-400 break-all">matjale@mtcgadgets.co.za</p></a> <!-- Email 2 --> <a href="mailto:kutlwano@mtcgadgets.co.za" class="card-gradient rounded-2xl p-6 text-center glow-border hover:scale-105 transition-transform group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+       </div><h3 class="font-semibold mb-1">Email Kutlwano</h3><p class="text-sm text-gray-400 break-all">kutlwano@mtcgadgets.co.za</p></a>
+     </div><!-- CTA Banner -->
+     <div class="mt-16 card-gradient rounded-3xl p-8 md:p-12 text-center glow-border relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 via-pink-600/20 to-orange-600/20"></div>
+      <div class="relative z-10">
+       <h3 class="font-display text-3xl md:text-4xl font-bold mb-4">Ready to Upgrade?</h3>
+       <p class="text-gray-300 mb-8 max-w-2xl mx-auto">Don't miss out on the best iPhone deals in South Africa. Contact us now and get your dream phone today!</p>
+       <div class="flex flex-wrap justify-center gap-4"><a href="https://wa.me/27716414688?text=Hi!%20I'm%20interested%20in%20buying%20an%20iPhone%20from%20MTC%20Gadgets" target="_blank" rel="noopener noreferrer" class="whatsapp-btn px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform inline-flex items-center gap-2">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg> Order on WhatsApp </a> <a href="mailto:matjale@mtcgadgets.co.za" class="px-8 py-4 rounded-full font-semibold border-2 border-white/30 hover:bg-white/10 transition-colors inline-flex items-center gap-2">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg> Send Email </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-4 border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-xl rainbow-border p-0.5">
+        <div class="w-full h-full bg-black rounded-xl flex items-center justify-center"><span class="text-sm font-bold font-display">M</span>
+        </div>
+       </div>
+       <div>
+        <h4 class="font-display font-bold">MTC Gadgets</h4>
+        <p class="text-xs text-gray-400">Premium iPhones in South Africa</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-6"><a href="https://wa.me/27716414688" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-green-400 transition-colors">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg></a> <a href="mailto:matjale@mtcgadgets.co.za" class="text-gray-400 hover:text-blue-400 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg></a>
+      </div>
+      <p class="text-sm text-gray-400">© 2026 MTC Gadgets A Proud Subsidiary of SecureChain (PTY) LTD. All rights reserved.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Product data
+    const products = [
+      // iPhone 11 Series
+      { series: '11', model: 'iPhone 11', storage: '64GB', price: 6000, tier: 'standard' },
+      { series: '11', model: 'iPhone 11', storage: '128GB', price: 6700, tier: 'standard' },
+      { series: '11', model: 'iPhone 11 Pro', storage: '64GB', price: 7500, tier: 'pro' },
+      { series: '11', model: 'iPhone 11 Pro', storage: '256GB', price: 7800, tier: 'pro' },
+      { series: '11', model: 'iPhone 11 Pro Max', storage: '64GB', price: 8500, tier: 'promax' },
+      { series: '11', model: 'iPhone 11 Pro Max', storage: '256GB', price: 9000, tier: 'promax' },
+      
+      // iPhone 12 Series
+      { series: '12', model: 'iPhone 12', storage: '64GB', price: 6900, tier: 'standard' },
+      { series: '12', model: 'iPhone 12', storage: '128GB', price: 7600, tier: 'standard' },
+      { series: '12', model: 'iPhone 12 Pro', storage: '128GB', price: 8300, tier: 'pro' },
+      { series: '12', model: 'iPhone 12 Pro', storage: '256GB', price: 9500, tier: 'pro' },
+      { series: '12', model: 'iPhone 12 Pro Max', storage: '128GB', price: 10500, tier: 'promax' },
+      { series: '12', model: 'iPhone 12 Pro Max', storage: '256GB', price: 12600, tier: 'promax' },
+      
+      // iPhone 13 Series
+      { series: '13', model: 'iPhone 13', storage: '128GB', price: 8800, tier: 'standard' },
+      { series: '13', model: 'iPhone 13', storage: '256GB', price: 9700, tier: 'standard' },
+      { series: '13', model: 'iPhone 13 Pro', storage: '128GB', price: 12500, tier: 'pro' },
+      { series: '13', model: 'iPhone 13 Pro', storage: '256GB', price: 11800, tier: 'pro' },
+      { series: '13', model: 'iPhone 13 Pro', storage: '512GB', price: 13000, tier: 'pro' },
+      { series: '13', model: 'iPhone 13 Pro Max', storage: '128GB', price: 14000, tier: 'promax' },
+      { series: '13', model: 'iPhone 13 Pro Max', storage: '256GB', price: 13500, tier: 'promax' },
+      
+      // iPhone 14 Series
+      { series: '14', model: 'iPhone 14', storage: '128GB', price: 11000, tier: 'standard' },
+      { series: '14', model: 'iPhone 14', storage: '256GB', price: 13000, tier: 'standard' },
+      { series: '14', model: 'iPhone 14 Pro', storage: '128GB', price: 13500, tier: 'pro' },
+      { series: '14', model: 'iPhone 14 Pro', storage: '256GB', price: 14000, tier: 'pro' },
+      { series: '14', model: 'iPhone 14 Pro Max', storage: '128GB', price: 15000, tier: 'promax' },
+      { series: '14', model: 'iPhone 14 Pro Max', storage: '256GB', price: 15600, tier: 'promax' },
+      
+      // iPhone 15 Series
+      { series: '15', model: 'iPhone 15', storage: '128GB', price: 13400, tier: 'standard' },
+      { series: '15', model: 'iPhone 15', storage: '256GB', price: 15600, tier: 'standard' },
+      { series: '15', model: 'iPhone 15 Pro', storage: '128GB', price: 16000, tier: 'pro' },
+      { series: '15', model: 'iPhone 15 Pro', storage: '256GB', price: 17000, tier: 'pro' },
+      { series: '15', model: 'iPhone 15 Pro Max', storage: '256GB', price: 18700, tier: 'promax' },
+      { series: '15', model: 'iPhone 15 Pro Max', storage: '512GB', price: 22000, tier: 'promax' },
+      
+      // iPhone 16 Series
+      { series: '16', model: 'iPhone 16', storage: '128GB', price: 17000, tier: 'standard' },
+      { series: '16', model: 'iPhone 16', storage: '256GB', price: 20000, tier: 'standard' },
+      { series: '16', model: 'iPhone 16 Pro', storage: '128GB', price: 21000, tier: 'pro' },
+      { series: '16', model: 'iPhone 16 Pro', storage: '256GB', price: 23200, tier: 'pro' },
+      { series: '16', model: 'iPhone 16 Pro Max', storage: '256GB', price: 25700, tier: 'promax' },
+      { series: '16', model: 'iPhone 16 Pro Max', storage: '512GB', price: 28000, tier: 'promax' },
+
+      // iPhone 17 Series
+      { series: '17', model: 'iPhone 17', storage: '128GB', price: 22000, tier: 'standard' },
+      { series: '17', model: 'iPhone 17', storage: '256GB', price: 24000, tier: 'standard' },
+      { series: '17', model: 'iPhone 17 Pro', storage: '256GB', price: 26000, tier: 'pro' },
+      { series: '17', model: 'iPhone 17 Pro', storage: '512GB', price: 28000, tier: 'pro' },
+      { series: '17', model: 'iPhone 17 Pro Max', storage: '256GB', price: 30700, tier: 'promax' },
+      { series: '17', model: 'iPhone 17 Pro Max', storage: '512GB', price: 33000, tier: 'promax' },
+    ];
+
+    // Group products by model
+    function groupProducts(productList) {
+      const grouped = {};
+      productList.forEach(p => {
+        if (!grouped[p.model]) {
+          grouped[p.model] = {
+            model: p.model,
+            series: p.series,
+            tier: p.tier,
+            variants: []
+          };
+        }
+        grouped[p.model].variants.push({ storage: p.storage, price: p.price });
+      });
+      return Object.values(grouped);
+    }
+
+    // Format price in Rands
+    function formatPrice(price) {
+      return 'R ' + price.toLocaleString('en-ZA');
+    }
+
+    // Get tier gradient
+    function getTierGradient(tier) {
+      switch(tier) {
+        case 'promax': return 'from-amber-500 via-orange-500 to-red-500';
+        case 'pro': return 'from-purple-500 via-violet-500 to-indigo-500';
+        default: return 'from-cyan-500 via-blue-500 to-indigo-500';
+      }
+    }
+
+    // Get tier label
+    function getTierLabel(tier) {
+      switch(tier) {
+        case 'promax': return '👑 Pro Max';
+        case 'pro': return '⭐ Pro';
+        default: return '📱 Standard';
+      }
+    }
+
+    // Render products
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('products-grid');
+      const filtered = filter === 'all' ? products : products.filter(p => p.series === filter);
+      const grouped = groupProducts(filtered);
+
+      grid.innerHTML = grouped.map((product, index) => `
+        <div class="product-card card-gradient rounded-2xl overflow-hidden glow-border" style="animation-delay: ${index * 0.1}s">
+          <div class="h-2 bg-gradient-to-r ${getTierGradient(product.tier)}"></div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <span class="series-badge text-xs font-semibold px-2 py-1 rounded-full">iPhone ${product.series}</span>
+                <h3 class="text-xl font-bold mt-2">${product.model}</h3>
+              </div>
+              <span class="text-xs px-2 py-1 rounded-full bg-white/10">${getTierLabel(product.tier)}</span>
+            </div>
+            
+            <div class="space-y-3 mb-6">
+              ${product.variants.map(v => `
+                <div class="storage-chip flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br ${getTierGradient(product.tier)} flex items-center justify-center">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    </div>
+                    <span class="font-medium">${v.storage}</span>
+                  </div>
+                  <span class="price-tag text-sm font-bold px-3 py-1 rounded-full">${formatPrice(v.price)}</span>
+                </div>
+              `).join('')}
+            </div>
+            
+            <a href="https://wa.me/27716414688?text=Hi!%20I'm%20interested%20in%20the%20${encodeURIComponent(product.model)}%20from%20MTC%20Gadgets" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 rounded-xl font-semibold bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 transition-all hover:scale-[1.02]">
+              <span class="flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Order Now
+              </span>
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter products
+    function filterProducts(filter) {
+      // Update active tab
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-pink-600');
+          btn.classList.remove('bg-white/10', 'hover:bg-white/20');
+        } else {
+          btn.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-pink-600');
+          btn.classList.add('bg-white/10', 'hover:bg-white/20');
+        }
+      });
+      
+      renderProducts(filter);
+    }
+
+    // Default config
+    const defaultConfig = {
+      store_name: 'MTC Gadgets',
+      hero_title: 'Premium iPhones Unbeatable Prices',
+      hero_subtitle: 'From iPhone 11 to iPhone 16 Pro Max — Get authentic Apple devices at the best prices in South Africa. Quality guaranteed! 📱✨',
+      primary_color: '#8b5cf6',
+      secondary_color: '#ec4899',
+      background_color: '#0f0f23',
+      text_color: '#ffffff',
+      accent_color: '#22c55e'
+    };
+
+    // Initialize
+    renderProducts('all');
+
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          document.getElementById('nav-store-name').textContent = config.store_name || defaultConfig.store_name;
+          document.getElementById('hero-title').innerHTML = `
+            <span class="bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">Premium iPhones</span>
+            <br>
+            <span class="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Unbeatable Prices</span>
+          `;
+          document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+            },
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['store_name', config.store_name || defaultConfig.store_name],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d276f59871095ba',t:'MTc3MTg1NzE3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
